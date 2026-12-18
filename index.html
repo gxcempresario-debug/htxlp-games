@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTXLP GAMES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#151515;padding:22px;text-align:center;border-bottom:2px solid #e00020}
+header h1{margin:0;color:#ff1738;font-size:32px}
+header p{color:#aaa}
+nav{display:flex;justify-content:center;gap:18px;padding:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+main{padding:20px;max-width:1000px;margin:auto}
+h2{color:#ff1738}
+input{width:100%;padding:14px;border:1px solid #444;border-radius:8px;background:#171717;color:white;margin:12px 0}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+button{background:#e00020;color:white;border:0;padding:11px 16px;border-radius:7px;font-weight:bold}
+.card{background:#171717;border:1px solid #333;border-radius:12px;padding:18px;margin-bottom:14px}
+.card h3{margin-top:0}
+.card p{color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+footer{text-align:center;padding:25px;color:#888;border-top:1px solid #333;margin-top:35px}
+#game{display:none;background:#171717;padding:20px;border-radius:12px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>HTXLP GAMES</h1>
+<p>Sua próxima aventura começa aqui!</p>
+</header>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#jogos">Jogos</a>
+<a href="#comunidade">Comunidade</a>
+</nav>
+<main>
+<section id="inicio">
+<h2>Bem-vindo ao HTXLP GAMES</h2>
+<p>Explore jogos, descubra aventuras e divirta-se!</p>
+</section>
+<section id="jogos">
+<h2>Biblioteca de jogos</h2>
+<input id="search" placeholder="Pesquisar jogos..." oninput="filterGames()">
+<div class="categories">
+<button onclick="showCategory('Todos')">Todos</button>
+<button onclick="showCategory('Aventura')">Aventura</button>
+<button onclick="showCategory('Ação')">Ação</button>
+<button onclick="showCategory('Corrida')">Corrida</button>
+</div>
+<div class="grid" id="gameList">
+<div class="card" data-category="Aventura">
+<h3>🏝️ Pixel Adventure</h3>
+<p>Explore um mundo cheio de aventuras.</p>
+<button onclick="startGame()">Jogar</button>
+</div>
+<div class="card" data-category="Ação">
+<h3>🚀 Space Defender</h3>
+<p>Prepare-se para um desafio espacial.</p>
+<a href="https://www.crazygames.com/" target="_blank"><button>Explorar jogos</button></a>
+</div>
+<div class="card" data-category="Corrida">
+<h3>🏎️ Racing World</h3>
+<p>Descubra jogos de velocidade.</p>
+<a href="https://itch.io/games" target="_blank"><button>Explorar jogos</button></a>
+</div>
+</div>
+<div id="game">
+<h3>🎯 Desafio HTXLP</h3>
+<p>Clique o máximo de vezes que conseguir!</p>
+<p>Pontos: <span id="score">0</span></p>
+<button onclick="addPoint()">CLIQUE AQUI!</button>
+<button onclick="closeGame()">Fechar jogo</button>
+</div>
+</section>
+<section id="comunidade">
+<h2>Comunidade HTXLP</h2>
+<div class="card">
+<p>Em breve: perfis, favoritos e novidades!</p>
+</div>
+</section>
+</main>
+<footer>
+<p>© 2026 HTXLP GAMES</p>
+</footer>
+<script>
+let score=0;
+function startGame(){
+score=0;
+document.getElementById('score').textContent=score;
+document.getElementById('game').style.display='block';
+document.getElementById('game').scrollIntoView({behavior:'smooth'});
+}
+function addPoint(){
+score++;
+document.getElementById('score').textContent=score;
+}
+function closeGame(){
+document.getElementById('game').style.display='none';
+}
+function filterGames(){
+let search=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#gameList .card').forEach(card=>{
+card.style.display=card.textContent.toLowerCase().includes(search)?'block':'none';
+});
+}
+function showCategory(category){
+document.querySelectorAll('#gameList .card').forEach(card=>{
+card.style.display=(category==='Todos'||card.dataset.category===category)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
